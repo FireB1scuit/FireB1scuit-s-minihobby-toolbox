@@ -49,6 +49,7 @@ class ToolboxButton extends HTMLElement {
       .tray:not(:first-child) a + a { border-left: 1px solid var(--line); }
       .tray a { display: flex; align-items: center; gap: 13px; padding: 12px 14px; min-width: 0; }
       .tray:last-child a:first-child { border-radius: 0 0 0 11px; } .tray:last-child a:last-child { border-radius: 0 0 11px 0; }
+      .tray:last-child a:only-child { grid-column: 1 / -1; border-radius: 0 0 11px 11px; }
       .tray a:hover { background: #28407a; }
       .tray:first-child a { border-radius: 11px 11px 0 0; font-weight: 600; }
       .tray a:focus-visible { outline-offset: -3px; }
@@ -66,7 +67,7 @@ class ToolboxButton extends HTMLElement {
       @media (prefers-reduced-motion: reduce) { .open .tray { animation: none; } .home, .tray i, .more svg { transition: none; } }
     </style>
     <div class="wrap"><a class="home" href="${href(DATA.hub.path)}"${tab} aria-label="${esc(DATA.hub.name)}, all tools">${LOGOS.hub}</a><button type="button" class="more" aria-expanded="false" aria-label="Show all tools"><svg viewBox="0 0 11 7" aria-hidden="true"><path d="m1 1 4.500 4.500L10 1"/></svg></button>
-    <nav class="menu" popover="manual" aria-label="${esc(DATA.hub.name)}"><div class="tray" style="--n:0"><a href="${href(DATA.hub.path)}"${tab}><i>${LOGOS.hub}</i>${esc(DATA.hub.name)}: see everything in the box</a></div>${[0, 2, 4].map((n) => `<div class="tray" style="--n:${n / 2 + 1}">${DATA.tools.slice(n, n + 2).map((t) => `<a href="${href(t.path)}"${t.id === here ? ' aria-current="page"' : tab}><i>${LOGOS[t.id]}</i><span><b>${esc(t.name)}</b><small>${t.id === here ? 'You are here' : esc(t.line)}</small></span></a>`).join('')}</div>`).join('')}</nav></div>`;
+    <nav class="menu" popover="manual" aria-label="${esc(DATA.hub.name)}"><div class="tray" style="--n:0"><a href="${href(DATA.hub.path)}"${tab}><i>${LOGOS.hub}</i>${esc(DATA.hub.name)}: see everything in the box</a></div>${DATA.tools.flatMap((_, n) => (n % 2 ? [] : [n])).map((n) => `<div class="tray" style="--n:${n / 2 + 1}">${DATA.tools.slice(n, n + 2).map((t) => `<a href="${href(t.path)}"${t.id === here ? ' aria-current="page"' : tab}><i>${LOGOS[t.id]}</i><span><b>${esc(t.name)}</b><small>${t.id === here ? 'You are here' : esc(t.line)}</small></span></a>`).join('')}</div>`).join('')}</nav></div>`;
 
     const wrap = root.querySelector('.wrap'), menu = root.querySelector('.menu'), more = root.querySelector('.more');
     if (here === 'hub') root.querySelector('.home').setAttribute('aria-current', 'page');

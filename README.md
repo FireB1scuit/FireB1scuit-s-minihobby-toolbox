@@ -40,7 +40,16 @@ npm run sync
 
 This expects the projects in folders next to this one. The Kill Team tool only gets the button.
 
-To add a tool: put it in `kit/src/tools.json`, add a logo to `kit/logos`, add its folder to `scripts/build-kit.mjs`, add a chapter and its links to `index.html`, and run `npm run sync`.
+## Adding a tool
+
+[usage/](usage/README.md) explains the theme that ties the tools together and holds a Claude Code skill that brings a new project in:
+
+```
+node usage/install.mjs                      # once
+/toolbox-integrate path/to/the-new-tool     # in Claude Code
+```
+
+By hand, follow [the same steps](usage/toolbox-integrate/SKILL.md). `npm run check` says what is still missing.
 
 ## Trying all sites together
 

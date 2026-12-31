@@ -25,7 +25,7 @@ main a, main .words, .rest { pointer-events: auto; }
 .tag span { border-radius: 6px; }
 .tag:hover, .tag.on, .tag:focus-visible { color: var(--tb-flame-2); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .tag .short { display: none; }
-.tags li:nth-child(2) { --n: 1; } .tags li:nth-child(3) { --n: 2; } .tags li:nth-child(4) { --n: 3; } .tags li:nth-child(5) { --n: 4; } .tags li:nth-child(6) { --n: 5; }
+.tags li:nth-child(2) { --n: 1; } .tags li:nth-child(3) { --n: 2; } .tags li:nth-child(4) { --n: 3; } .tags li:nth-child(5) { --n: 4; } .tags li:nth-child(6) { --n: 5; } .tags li:nth-child(n+7) { --n: 6; }
 :root:not(.home) :is(.tags, .down) { opacity: 0; visibility: hidden; }
 .down { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 9px; padding: 6px 12px; font-size: 16px; text-decoration: none; white-space: nowrap; color: var(--tb-dim); transition: opacity .3s, visibility .3s, color .15s; }
 .down:hover { color: var(--tb-text); }

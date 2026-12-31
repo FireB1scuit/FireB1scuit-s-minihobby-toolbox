@@ -32,3 +32,11 @@
   --tb-key: inset 0 -2px 0 rgba(4, 9, 22, .45);
   --tb-key-lit: inset 0 -2px 0 var(--tb-coal);
 }
+
+/* the parts every tool page has: the banner across the top, and its own logo beside its name */
+toolbox-banner { display: block; flex: none; height: var(--tb-banner); background: #7c2a12; }
+toolbox-button { width: 67px; height: 44px; }
+body:has(> toolbox-banner) { display: flex; flex-direction: column; height: 100dvh; margin: 0; }
+body > toolbox-banner + * { flex: 1 1 0; min-height: 0; }
+.tb-title { display: flex; align-items: center; gap: 10px; margin: 0; font: 400 19px/1.1 var(--tb-display); letter-spacing: 0; color: var(--tb-cream); white-space: nowrap; }
+.tb-title toolbox-logo { width: 36px; height: 36px; }

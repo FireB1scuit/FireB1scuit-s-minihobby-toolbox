@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Fire's Toolbox: free miniature hobby tools</title>
+    <meta name="description" content="Six free tools for miniatures, all in your browser: supports for filament printers, nameplates, shoulder pads, magnet bases, raised lettering and Nemesis datacards." />
+    <meta name="theme-color" content="#081020" />
+    <meta property="og:title" content="Fire's Toolbox" />
+    <meta property="og:description" content="Six free tools for miniatures, all in your browser." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://fireb1scuit.github.io/FireB1scuit-s-minihobby-toolbox/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#all">Skip to the list of tools</a>
+    <div class="stage" aria-hidden="true"><canvas id="bench"></canvas></div>
+    <header class="bar"><toolbox-button current="hub"></toolbox-button></header>
+    <nav class="rack" aria-label="Jump to a tool">
+      <a href="#supports" data-tool="supports" aria-label="Resin2FDM Support Generator"><toolbox-logo tool="supports"></toolbox-logo><span>Supports</span></a>
+      <a href="#nameplate" data-tool="nameplate" aria-label="Miniature Base Nameplate Generator"><toolbox-logo tool="nameplate"></toolbox-logo><span>Nameplates</span></a>
+      <a href="#pauldron" data-tool="pauldron" aria-label="Custom Shoulder Pad Generator"><toolbox-logo tool="pauldron"></toolbox-logo><span>Shoulder pads</span></a>
+      <a href="#magnets" data-tool="magnets" aria-label="Base Generator with Magnets"><toolbox-logo tool="magnets"></toolbox-logo><span>Magnet bases</span></a>
+      <a href="#lettering" data-tool="lettering" aria-label="Deathwatch Lettering Generator"><toolbox-logo tool="lettering"></toolbox-logo><span>Lettering</span></a>
+      <a href="#cards" data-tool="cards" aria-label="Killteam Nemesis Card Generator"><toolbox-logo tool="cards"></toolbox-logo><span>Nemesis cards</span></a>
+    </nav>
+    <main>
+      <section class="hero" id="top">
+        <div class="intro">
+          <h1>Fire’s Toolbox</h1>
+          <p>Free tools for printing and playing with miniatures. They run in your browser, so pick one up and start.</p>
+        </div>
+        <ul class="tags" aria-label="Tools">
+          <li><a class="tag" data-tool="supports" href="../resin_supports_for_fdm_pipeline/"><span class="long">Resin2FDM Support Generator</span><span class="short">Supports</span></a></li>
+          <li><a class="tag" data-tool="nameplate" href="../nameplate-forge/"><span class="long">Miniature Base Nameplate Generator</span><span class="short">Nameplates</span></a></li>
+          <li><a class="tag" data-tool="pauldron" href="../pauldron-forge/"><span class="long">Custom Shoulder Pad Generator</span><span class="short">Shoulder pads</span></a></li>
+          <li><a class="tag" data-tool="magnets" href="../premagnetted-base/"><span class="long">Base Generator with Magnets</span><span class="short">Magnet bases</span></a></li>
+          <li><a class="tag" data-tool="lettering" href="../Deathwatch_Lettering_Tool/"><span class="long">Deathwatch Lettering Generator</span><span class="short">Lettering</span></a></li>
+          <li><a class="tag" data-tool="cards" href="../killteam_nemesis_operative_datacard_maker/"><span class="long">Killteam Nemesis Card Generator</span><span class="short">Nemesis cards</span></a></li>
+        </ul>
+        <a class="down" href="#supports">See what each one does<svg viewBox="0 0 11 7" aria-hidden="true"><path d="m1 1 4.500 4.500L10 1" /></svg></a>
+      </section>
+      <section class="chapter" id="supports" data-tool="supports" aria-labelledby="supports-name">
+        <div class="hold"><div class="words">
+          <toolbox-logo tool="supports"></toolbox-logo>
+          <h2 id="supports-name">Resin2FDM Support Generator</h2>
+          <p>Drop in a miniature that was made for resin and get it back standing on thin supports that a filament printer can print and you can snap off. You don’t need Blender or a slicer for it.</p>
+          <ul><li>Scaffold or tree supports, sized to your nozzle</li><li>Cut a model into parts that pin back together</li><li>Pose arms, legs and heads before you print</li></ul>
+          <a class="go" href="../resin_supports_for_fdm_pipeline/">Open the support generator</a>
+        </div></div>
+      </section>
+      <section class="chapter" id="nameplate" data-tool="nameplate" aria-labelledby="nameplate-name">
+        <div class="hold"><div class="words">
+          <toolbox-logo tool="nameplate"></toolbox-logo>
+          <h2 id="nameplate-name">Miniature Base Nameplate Generator</h2>
+          <p>Put a name on any base. Type it, pick a look, and see the plate on the base it is for while you work.</p>
+          <ul><li>95 finished looks, from chapters to fantasy and sci-fi</li><li>38 fonts, or one of your own</li><li>Round, oval, square and many-sided bases in any size</li></ul>
+          <a class="go" href="../nameplate-forge/">Open the nameplate generator</a>
+        </div></div>
+      </section>
+      <section class="chapter" id="pauldron" data-tool="pauldron" aria-labelledby="pauldron-name">
+        <div class="hold"><div class="words">
+          <toolbox-logo tool="pauldron"></toolbox-logo>
+          <h2 id="pauldron-name">Custom Shoulder Pad Generator</h2>
+          <p>Give your own chapter the shoulder pads it deserves. Choose the pad, the trims and the texture, then put your symbol on it.</p>
+          <ul><li>Tacticus, Phobos, Gravis and Terminator pads</li><li>45 chapters and legions to start from, or a random one</li><li>Over 4,000 symbols, and chains, skulls and seals to add</li></ul>
+          <a class="go" href="../pauldron-forge/">Open the shoulder pad generator</a>
+        </div></div>
+      </section>
+      <section class="chapter" id="magnets" data-tool="magnets" aria-labelledby="magnets-name">
+        <div class="hold"><div class="words">
+          <toolbox-logo tool="magnets"></toolbox-logo>
+          <h2 id="magnets-name">Base Generator with Magnets</h2>
+          <p>Make a base with the magnet holes already in it, exactly where you want them. The magnets sit flush with the table and the base prints without supports.</p>
+          <ul><li>Round, oval, square and rectangular, up to 160 mm</li><li>Any magnet size, dragged to its place</li><li>Ribs that keep a light base stiff</li></ul>
+          <a class="go" href="../premagnetted-base/">Open the base generator</a>
+        </div></div>
+      </section>
+      <section class="chapter" id="lettering" data-tool="lettering" aria-labelledby="lettering-name">
+        <div class="hold"><div class="words">
+          <toolbox-logo tool="lettering"></toolbox-logo>
+          <h2 id="lettering-name">Deathwatch Lettering Generator</h2>
+          <p>Paint an area on a model and it fills up with raised litany lettering that follows every curve. Any model is a Deathwatch model.</p>
+          <ul><li>Opens your own STL and 3MF files</li><li>Symbols to place, with the words flowing around them</li><li>Save it as a project and carry on later</li></ul>
+          <a class="go" href="../Deathwatch_Lettering_Tool/">Open the lettering generator</a>
+        </div></div>
+      </section>
+      <section class="chapter" id="cards" data-tool="cards" aria-labelledby="cards-name">
+        <div class="hold"><div class="words">
+          <toolbox-logo tool="cards"></toolbox-logo>
+          <h2 id="cards-name">Killteam Nemesis Card Generator</h2>
+          <p>Turn your biggest model into a Kill Team Nemesis operative. Both of its datacards fill themselves in while you choose.</p>
+          <ul><li>Weapons, traits and behaviour, checked against the rules</li><li>Your own photo on the card</li><li>Download as a PDF or PNG at print size</li></ul>
+          <a class="go" href="../killteam_nemesis_operative_datacard_maker/">Open the nemesis card generator</a>
+        </div></div>
+      </section>
+      <section class="rest" id="all">
+        <h2>Everything in the box</h2>
+        <ul class="shelf">
+          <li><a href="../resin_supports_for_fdm_pipeline/"><toolbox-logo tool="supports"></toolbox-logo><span>Resin2FDM Support Generator</span></a></li>
+          <li><a href="../nameplate-forge/"><toolbox-logo tool="nameplate"></toolbox-logo><span>Miniature Base Nameplate Generator</span></a></li>
+          <li><a href="../pauldron-forge/"><toolbox-logo tool="pauldron"></toolbox-logo><span>Custom Shoulder Pad Generator</span></a></li>
+          <li><a href="../premagnetted-base/"><toolbox-logo tool="magnets"></toolbox-logo><span>Base Generator with Magnets</span></a></li>
+          <li><a href="../Deathwatch_Lettering_Tool/"><toolbox-logo tool="lettering"></toolbox-logo><span>Deathwatch Lettering Generator</span></a></li>
+          <li><a href="../killteam_nemesis_operative_datacard_maker/"><toolbox-logo tool="cards"></toolbox-logo><span>Killteam Nemesis Card Generator</span></a></li>
+        </ul>
+        <div class="know">
+          <p><b>Nothing to install.</b> Every tool is a web page. There is no account and nothing to pay.</p>
+          <p><b>Your models stay with you.</b> The work happens on your own computer, and nothing you open is uploaded.</p>
+          <p><b>Made to be used.</b> You download files for your printer: STL and 3MF for the models, PDF and PNG for the cards.</p>
+        </div>
+        <footer>
+          <p>Made by <a href="https://github.com/FireB1scuit">FireB1scuit</a>. Everything on the bench above was made with the tool it stands for.</p>
+          <p>These are fan-made tools, not affiliated with or endorsed by Games Workshop. Warhammer, Kill Team and Deathwatch are trademarks of Games Workshop Ltd.</p>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

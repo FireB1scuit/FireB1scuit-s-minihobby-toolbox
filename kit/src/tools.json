@@ -1,0 +1,11 @@
+{
+  "hub": { "path": "FireB1scuit-s-minihobby-toolbox", "name": "Fire's Toolbox" },
+  "tools": [
+    { "id": "supports", "path": "resin_supports_for_fdm_pipeline", "name": "Resin2FDM Support Generator", "line": "No Blender or slicer needed", "ad": "Resin minis on a filament printer? Stand them on snap-off supports." },
+    { "id": "nameplate", "path": "nameplate-forge", "name": "Miniature Base Nameplate Generator", "line": "Name plates that fit your base", "ad": "Every hero deserves their name on the base." },
+    { "id": "pauldron", "path": "pauldron-forge", "name": "Custom Shoulder Pad Generator", "line": "Trims, symbols and textures", "ad": "Design a shoulder pad nobody else has." },
+    { "id": "magnets", "path": "premagnetted-base", "name": "Base Generator with Magnets", "line": "Magnet holes exactly where you want", "ad": "Bases with the magnet holes already in them." },
+    { "id": "lettering", "path": "Deathwatch_Lettering_Tool", "name": "Deathwatch Lettering Generator", "line": "Raised litany text on any model", "ad": "Any model is a Deathwatch model." },
+    { "id": "cards", "path": "killteam_nemesis_operative_datacard_maker", "name": "Killteam Nemesis Card Generator", "line": "Print-ready Nemesis datacards", "ad": "Give your biggest model rules of its own." }
+  ]
+}

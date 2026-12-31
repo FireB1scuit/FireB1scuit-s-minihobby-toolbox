@@ -28,7 +28,7 @@ Find out, and tell the user in a few lines before you start:
 
 1. **Address.** The name of its GitHub repository, exactly, capitals included. That is its folder on `fireb1scuit.github.io` and becomes `path`. The tool must be a static site on GitHub Pages under the same account, or the sideways links don't work. If it isn't there yet, it needs a Pages workflow (see `HUB/.github/workflows/deploy.yml`), relative paths in its build (`base: './'` in Vite), and **Settings > Pages > Source: GitHub Actions**, which only the user can set.
 2. **Kind.** Vite/React, plain HTML, or something with its own packaging.
-3. **Does it remember unfinished work** after a reload? Try it or read the code. If not, it gets `new-tab`.
+3. **Does it remember unfinished work** after a reload? Try it or read the code. The toolbox links always stay in the same tab, so if it forgets, tell the user: one click on the banner leaves the page and the work is gone.
 4. **Layout.** Does the page fill the window? Which things are `position: fixed` or `100vh`?
 5. **State.** Tests and build pass *before* you touch it. Take screenshots of the main screens, desktop and phone, to compare with later.
 

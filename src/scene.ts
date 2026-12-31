@@ -155,7 +155,7 @@ export class Bench {
 
   async load(base: string) {
     const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), get = async (n: string) => (await gltf.loadAsync(`${base}models/${n}.glb`)).scene
-    const pic = async (n: string) => { const t = await new THREE.TextureLoader().loadAsync(`${base}models/${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
+    const pic = async (n: string) => { const t = await new THREE.TextureLoader().loadAsync(`${base}models/${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t }
     const [robot, plate, pad, disc, dw, card1, card2] = await Promise.all([get('robot'), get('plate'), get('pad'), get('base'), get('dw'), pic('card1'), pic('card2')])
     const skin = (o: THREE.Object3D, m: THREE.Material | Record<string, THREE.Material>) => o.traverse((x) => { if (x instanceof THREE.Mesh) { x.material = m instanceof THREE.Material ? m : m[x.name] ?? Object.values(m)[0]; x.castShadow = x.receiveShadow = true } })
 
@@ -188,9 +188,14 @@ export class Bench {
     skin(dw, { model: silver('#38435c', 0.45), symbol: silver('#f4f6fb', 0.4), region: silver('#f4f6fb', 0.34) }); this.add('lettering', dw, 1.75, 0, true)
 
     // 6. the two cards
-    const hand = new THREE.Group(), edge = new THREE.MeshStandardMaterial({ color: '#e9e4da' })
+    const print = (map: THREE.Texture) => { // small print: a sharper copy of the picture than the distance asks for
+      const m = new THREE.MeshStandardMaterial({ map, color: '#c9c9cf', roughness: 0.95 })
+      m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'diffuseColor *= texture2D(map, vMapUv, -0.8);') }
+      return m
+    }
+    const hand = new THREE.Group(), edge = new THREE.MeshStandardMaterial({ color: '#17181d' })
     for (const [i, t] of [card2, card1].entries()) {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.4, 0.025), [edge, edge, edge, edge, new THREE.MeshStandardMaterial({ map: t, color: '#c9c9cf', roughness: 0.95 }), edge]); m.castShadow = m.receiveShadow = true
+      const m = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.4, 0.025), [edge, edge, edge, edge, print(t), edge]); m.castShadow = m.receiveShadow = true
       m.position.set(i ? -0.2 : 0.34, i ? 0.74 : 0.98, i ? 0.24 : -0.05); m.rotation.set(-0.2, i ? 0.05 : -0.1, i ? 0.035 : -0.11); hand.add(m)
     }
     this.add('cards', hand, 1.75, -0.12, false)

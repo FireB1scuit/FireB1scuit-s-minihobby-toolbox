@@ -3,7 +3,7 @@
 //   <toolbox-button current="nameplate">  the hub button; hovering it folds out all the tools
 //   <toolbox-banner current="nameplate">  the strip that advertises the other tools
 //   <toolbox-logo tool="nameplate">       one tool's logo
-// Add `new-tab` to the first two on a tool that forgets its work when you leave the page.
+// Every link stays in the same tab.
 const DATA = /*DATA*/ {};
 const LOGOS = /*LOGOS*/ {};
 
@@ -32,7 +32,6 @@ class ToolboxButton extends HTMLElement {
   connectedCallback() {
     if (this.shadowRoot) return;
     const here = this.getAttribute('current');
-    const tab = this.hasAttribute('new-tab') ? ' target="_blank" rel="noopener"' : '';
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>${BASE}
       :host { display: inline-flex; flex: none; align-items: center; }
@@ -66,8 +65,8 @@ class ToolboxButton extends HTMLElement {
         .tray:last-child a:first-child { border-radius: 0; } .tray:last-child a:last-child { border-radius: 0 0 11px 11px; } }
       @media (prefers-reduced-motion: reduce) { .open .tray { animation: none; } .home, .tray i, .more svg { transition: none; } }
     </style>
-    <div class="wrap"><a class="home" href="${href(DATA.hub.path)}"${tab} aria-label="${esc(DATA.hub.name)}, all tools">${LOGOS.hub}</a><button type="button" class="more" aria-expanded="false" aria-label="Show all tools"><svg viewBox="0 0 11 7" aria-hidden="true"><path d="m1 1 4.500 4.500L10 1"/></svg></button>
-    <nav class="menu" popover="manual" aria-label="${esc(DATA.hub.name)}"><div class="tray" style="--n:0"><a href="${href(DATA.hub.path)}"${tab}><i>${LOGOS.hub}</i>${esc(DATA.hub.name)}: see everything in the box</a></div>${DATA.tools.flatMap((_, n) => (n % 2 ? [] : [n])).map((n) => `<div class="tray" style="--n:${n / 2 + 1}">${DATA.tools.slice(n, n + 2).map((t) => `<a href="${href(t.path)}"${t.id === here ? ' aria-current="page"' : tab}><i>${LOGOS[t.id]}</i><span><b>${esc(t.name)}</b><small>${t.id === here ? 'You are here' : esc(t.line)}</small></span></a>`).join('')}</div>`).join('')}</nav></div>`;
+    <div class="wrap"><a class="home" href="${href(DATA.hub.path)}" aria-label="${esc(DATA.hub.name)}, all tools">${LOGOS.hub}</a><button type="button" class="more" aria-expanded="false" aria-label="Show all tools"><svg viewBox="0 0 11 7" aria-hidden="true"><path d="m1 1 4.500 4.500L10 1"/></svg></button>
+    <nav class="menu" popover="manual" aria-label="${esc(DATA.hub.name)}"><div class="tray" style="--n:0"><a href="${href(DATA.hub.path)}"><i>${LOGOS.hub}</i>${esc(DATA.hub.name)}: see everything in the box</a></div>${DATA.tools.flatMap((_, n) => (n % 2 ? [] : [n])).map((n) => `<div class="tray" style="--n:${n / 2 + 1}">${DATA.tools.slice(n, n + 2).map((t) => `<a href="${href(t.path)}"${t.id === here ? ' aria-current="page"' : ''}><i>${LOGOS[t.id]}</i><span><b>${esc(t.name)}</b><small>${t.id === here ? 'You are here' : esc(t.line)}</small></span></a>`).join('')}</div>`).join('')}</nav></div>`;
 
     const wrap = root.querySelector('.wrap'), menu = root.querySelector('.menu'), more = root.querySelector('.more');
     if (here === 'hub') root.querySelector('.home').setAttribute('aria-current', 'page');
@@ -101,10 +100,9 @@ class ToolboxBanner extends HTMLElement {
   connectedCallback() {
     if (this.shadowRoot) return;
     const here = this.getAttribute('current');
-    const tab = this.hasAttribute('new-tab') ? ' target="_blank" rel="noopener"' : '';
     const at = DATA.tools.findIndex((t) => t.id === here);
     const rest = [...DATA.tools.slice(at + 1), ...DATA.tools.slice(0, Math.max(at, 0))]; // starts with the next tool along
-    const ads = (copy) => `<ul${copy ? ' aria-hidden="true"' : ''}>${rest.map((t) => `<li><a href="${href(t.path)}"${tab}${copy ? ' tabindex="-1"' : ''}><i>${LOGOS[t.id]}</i><b>${esc(t.name)}</b><span>${esc(t.ad)}</span></a></li>`).join('')}</ul>`;
+    const ads = (copy) => `<ul${copy ? ' aria-hidden="true"' : ''}>${rest.map((t) => `<li><a href="${href(t.path)}"${copy ? ' tabindex="-1"' : ''}><i>${LOGOS[t.id]}</i><b>${esc(t.name)}</b><span>${esc(t.ad)}</span></a></li>`).join('')}</ul>`;
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>${BASE}
       :host { display: block; position: relative; height: 34px; overflow: hidden; background: linear-gradient(90deg, #2a0f0a, #7c2a12 22%, #a63d14 50%, #7c2a12 78%, #2a0f0a); }

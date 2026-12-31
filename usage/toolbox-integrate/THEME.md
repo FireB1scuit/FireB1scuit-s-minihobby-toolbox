@@ -61,7 +61,7 @@ There is only a dark version. A tool that had a light theme loses it, unless the
 | `<toolbox-banner current="id">` | the strip across the very top that advertises the *other* tools. It can be stopped, and that is remembered |
 | `<toolbox-logo tool="id">` | one tool's logo, 36px unless CSS says otherwise |
 
-Add `new-tab` to the button and the banner on a tool that forgets its work when you leave the page. Without autosave, one click on the banner would throw away someone's evening.
+All links open in the same tab, in every tool. No `target="_blank"` on anything that goes from one tool to another.
 
 The menu and banner texts come from `kit/src/tools.json`. The links only step sideways (`../nameplate-forge/`), because on GitHub Pages all tools are neighbours.
 

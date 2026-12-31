@@ -185,7 +185,7 @@ export class Bench {
 
     // 5. a pad covered in lettering
     const silver = (color: string, roughness: number) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.9, envMapIntensity: 5 })
-    skin(dw, { model: silver('#7f8fae', 0.42), symbol: silver('#f4f6fb', 0.26), region: silver('#f4f6fb', 0.26) }); this.add('lettering', dw, 1.75, 0, true)
+    skin(dw, { model: silver('#38435c', 0.45), symbol: silver('#f4f6fb', 0.4), region: silver('#f4f6fb', 0.34) }); this.add('lettering', dw, 1.75, 0, true)
 
     // 6. the two cards
     const hand = new THREE.Group(), edge = new THREE.MeshStandardMaterial({ color: '#e9e4da' })

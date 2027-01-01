@@ -10,6 +10,7 @@ One page that leads to all my minihobby tools: <https://fireb1scuit.github.io/Fi
 | Base Generator with Magnets | `premagnetted-base` |
 | Deathwatch Lettering Generator | `Deathwatch_Lettering_Tool` |
 | Killteam Nemesis Card Generator | `killteam_nemesis_operative_datacard_maker` |
+| Tiny War Doggo Builder | `build-a-tiny-war-doggo` |
 
 ## Working on it
 

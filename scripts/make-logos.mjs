@@ -49,6 +49,15 @@ const logos = {
     <path fill="#ff9a3c" d="M31 36c-3-3-1-6 1-8 1 1 1 2 1 3 2-2 2-4 2-6 4 3 5 8 2 11z"/>
     <path fill="none" stroke="#fbeeda" stroke-width="3" stroke-linecap="round" d="M12.500 28h11M12.500 32.500h6"/>
     <path fill="none" stroke="#c0623f" stroke-width="3" stroke-linecap="round" d="M12.500 43h26M12.500 48.500h26M12.500 54h15"/>`,
+  // a walker with the head of a dog, on its way somewhere
+  doggo: flame('do', { y: -7 }) + `
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="${NIGHT}" stroke-width="11" d="M16 42l-6 7 6 8M31 42l8 7-5 8"/><path stroke="#8ea2cb" stroke-width="6" d="M16 42l-6 7 6 8"/><path stroke="#c3d2f2" stroke-width="6" d="M31 42l8 7-5 8"/></g>` + front(`
+    <path fill="#c3d2f2" d="M11 56h13l3 5H10zM29 56h14l3 5H28z"/>`) + front(`
+    <path fill="#2c4b8c" d="M4 38c-1-9 6-15 16-15 9 0 15 4 17 9l-3 13H11z"/>`) + `
+    <path fill="#1d3568" d="M4.500 35H35l-1 10H11l-6.500-7z"/>` + front(`
+    <path fill="#d39a6c" d="M34 41l6 8h14l3-6z"/>`) + front(`
+    <path fill="#f6dcc0" d="M27 17l8 5 2-9 8 10 5 5 11 3v9l-3 3H37c-6-2-9-7-9-13 0-3-1-8-1-13z"/>`) + `
+    <path fill="#e2401c" d="m39 27 9 3.500-1.500 4H40z"/><path fill="${NIGHT}" d="M56 30l5 1v4h-5z"/>`,
 }
 
 // the lettering tool gets a burning blackletter capital, cut from the font it is named in

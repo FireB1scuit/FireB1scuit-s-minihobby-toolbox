@@ -31,6 +31,7 @@ const homes = [
   { id: 'pauldron', dir: 'pauldron-forge/src/toolbox', files: [...ALL, 'toolbox.d.ts', 'toolbox-react.d.ts'], icon: ['pauldron', 'pauldron-forge/public/favicon.svg'] },
   { id: 'magnets', dir: 'premagnetted-base/src/toolbox', files: [...ALL, 'toolbox.d.ts', 'toolbox-react.d.ts'], icon: ['magnets', 'premagnetted-base/public/favicon.svg'] },
   { id: 'lettering', dir: 'Deathwatch_Lettering/src/toolbox', files: ALL, icon: ['lettering', 'Deathwatch_Lettering/src/toolbox/favicon.svg'] },
+  { id: 'doggo', dir: 'build-a-puppy/src/toolbox', files: ALL, icon: ['doggo', 'build-a-puppy/public/favicon.svg'] },
   // only gets the hub button; its own look stays as it is
   { id: 'cards', dir: 'killteam_nemesis_operative_datacard_maker/src/toolbox', files: ['toolbox.js', 'fonts.css', 'fonts', 'toolbox.d.ts', 'toolbox-react.d.ts'] },
 ]

@@ -9,7 +9,7 @@ const stops = [$<HTMLElement>('.hero'), ...all<HTMLElement>('.chapter'), $<HTMLE
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 let bench: BenchType | null = null
 
-/** Which stop the page is at, in between counted in parts: 0 the bench, 1 to 6 the tools, 7 the list. */
+/** Which stop the page is at, in between counted in parts: 0 the bench, then the tools, and last the list. */
 function where() {
   const h = innerHeight, y = scrollY, mid = stops.map((s, i) => (i === stops.length - 1 ? s.offsetTop - h * 0.35 : s.offsetTop + (s.offsetHeight - h) / 2))
   if (y <= mid[0]) return 0

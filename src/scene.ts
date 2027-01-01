@@ -12,7 +12,7 @@ import letters from './letters.json'
 import { Fire } from './fire'
 import { makeCookie } from './cookie'
 
-export const ORDER = ['supports', 'nameplate', 'pauldron', 'magnets', 'lettering', 'cards'] as const
+export const ORDER = ['supports', 'nameplate', 'pauldron', 'magnets', 'lettering', 'cards', 'doggo'] as const
 export type Tool = (typeof ORDER)[number]
 type Thing = { root: THREE.Group; turn: THREE.Group; width: number; height: number; home: THREE.Vector3; play?: (on: number, time: number) => void }
 /** Where the camera stands and what it looks at. */
@@ -151,12 +151,12 @@ export class Bench {
     for (const key of ['fires', 'toolbox'] as const) { const holder = new THREE.Group(); holder.add(this.words[key]); this.words[key] = holder; this.scene.add(holder) }
   }
 
-  // ------------------------------------------------------------------ the six things
+  // ------------------------------------------------------------------ the seven things
 
   async load(base: string) {
     const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), get = async (n: string) => (await gltf.loadAsync(`${base}models/${n}.glb`)).scene
     const pic = async (n: string) => { const t = await new THREE.TextureLoader().loadAsync(`${base}models/${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t }
-    const [robot, plate, pad, disc, dw, card1, card2] = await Promise.all([get('robot'), get('plate'), get('pad'), get('base'), get('dw'), pic('card1'), pic('card2')])
+    const [hound, robot, plate, pad, disc, dw, card1, card2] = await Promise.all([get('doggo'), get('robot'), get('plate'), get('pad'), get('base'), get('dw'), pic('card1'), pic('card2')])
     const skin = (o: THREE.Object3D, m: THREE.Material | Record<string, THREE.Material>) => o.traverse((x) => { if (x instanceof THREE.Mesh) { x.material = m instanceof THREE.Material ? m : m[x.name] ?? Object.values(m)[0]; x.castShadow = x.receiveShadow = true } })
 
     // 1. a robot held up on its supports, which grow up from the plate
@@ -199,6 +199,11 @@ export class Bench {
       m.position.set(i ? -0.2 : 0.34, i ? 0.74 : 0.98, i ? 0.24 : -0.05); m.rotation.set(-0.2, i ? 0.05 : -0.1, i ? 0.035 : -0.11); hand.add(m)
     }
     this.add('cards', hand, 1.75, -0.12, false)
+
+    // 7. a war doggo in the colours the tool starts with
+    const paint = (color: string, roughness: number, metalness: number) => new THREE.MeshStandardMaterial({ color, roughness, metalness, envMapIntensity: 2.5 })
+    skin(hound, { armour: paint('#a3261e', 0.55, 0.05), trim: paint('#c39a48', 0.4, 0.6), metal: paint('#a98444', 0.42, 0.6), weapon: paint('#7d858c', 0.5, 0.4), frame: paint('#3a4048', 0.55, 0.4) })
+    this.add('doggo', hound, 1.95, -0.5, true)
     this.arrange()
   }
 
@@ -231,11 +236,11 @@ export class Bench {
     } else {
       at(this.words.fires, 0, 1.36, -4.7, 0.8); at(this.words.toolbox, 0, 0, -4.6, 0.6); at(this.hearth, 0, 0, -0.9, 0.56)
     }
-    this.sheet.position.z = wide ? 0.9 : 2.2
+    this.sheet.position.z = wide ? 0.9 : 3.4
     const spots: Record<Tool, [number, number]> = wide
-      ? { supports: [-7.05, 2.1], nameplate: [-4.25, 2.9], pauldron: [-1.4, 3.3], magnets: [1.4, 3.3], lettering: [4.2, 2.9], cards: [7.05, 2.1] }
-      : { supports: [-2.15, 1.5], nameplate: [0, 1.9], pauldron: [2.15, 1.5], magnets: [-2.1, 6.2], lettering: [0, 6.4], cards: [2.0, 6.2] }
-    for (const t of ORDER) { const o = this.things[t]; if (o) { at(o.root, spots[t][0], 0, spots[t][1], wide ? 1 : t === 'cards' ? 0.62 : 0.74); o.home = o.root.position.clone() } }
+      ? { supports: [-7.5, 1.9], nameplate: [-5.05, 2.75], pauldron: [-2.45, 3.2], magnets: [0, 3.4], lettering: [2.4, 3.2], cards: [4.85, 2.9], doggo: [7.3, 2.75] }
+      : { supports: [-2.15, 0.9], nameplate: [0, 1.3], pauldron: [2.15, 0.9], magnets: [-1.25, 4.8], lettering: [1.25, 4.8], cards: [-1.25, 8.5], doggo: [1.25, 8.5] }
+    for (const t of ORDER) { const o = this.things[t]; if (o) { at(o.root, spots[t][0], 0, spots[t][1], wide ? 0.9 : t === 'cards' ? 0.62 : 0.74); o.home = o.root.position.clone() } }
     this.renderer.shadowMap.needsUpdate = true
   }
 
@@ -256,7 +261,7 @@ export class Bench {
     return { eye: v3(p.x + side * 1.5, mid + 1.75, p.z + reach), at: v3(p.x, mid * 1.02, p.z), fov: 30, shift: this.wide ? new THREE.Vector2(-0.2, 0) : new THREE.Vector2(0, 0.2) }
   }
 
-  /** Scroll position: 0 is the whole bench, 1 to 6 the things on it, 7 the end. */
+  /** Scroll position: 0 is the whole bench, then the things on it, and last the end. */
   set at(stop: number) { this.stop = stop; this.wake() }
   set visible(on: boolean) { this.seen = on; this.wake() }
 

@@ -6,6 +6,7 @@
     { "id": "pauldron", "path": "pauldron-forge", "name": "Custom Shoulder Pad Generator", "line": "Trims, symbols and textures", "ad": "Design a shoulder pad nobody else has." },
     { "id": "magnets", "path": "premagnetted-base", "name": "Base Generator with Magnets", "line": "Magnet holes exactly where you want", "ad": "Bases with the magnet holes already in them." },
     { "id": "lettering", "path": "Deathwatch_Lettering_Tool", "name": "Deathwatch Lettering Generator", "line": "Raised litany text on any model", "ad": "Any model is a Deathwatch model." },
-    { "id": "cards", "path": "killteam_nemesis_operative_datacard_maker", "name": "Killteam Nemesis Card Generator", "line": "Print-ready Nemesis datacards", "ad": "Give your biggest model rules of its own." }
+    { "id": "cards", "path": "killteam_nemesis_operative_datacard_maker", "name": "Killteam Nemesis Card Generator", "line": "Print-ready Nemesis datacards", "ad": "Give your biggest model rules of its own." },
+    { "id": "doggo", "path": "build-a-tiny-war-doggo", "name": "Tiny War Doggo Builder", "line": "Pose, armour and print a Warhound", "ad": "Who’s a good boy? Pose your own war doggo and print it." }
   ]
 }

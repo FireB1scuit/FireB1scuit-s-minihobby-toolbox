@@ -16,6 +16,7 @@ const sites = {
   'premagnetted-base': 'premagnetted-base/dist',
   Deathwatch_Lettering_Tool: 'Deathwatch_Lettering/src',
   killteam_nemesis_operative_datacard_maker: 'killteam_nemesis_operative_datacard_maker/dist',
+  'build-a-tiny-war-doggo': 'build-a-puppy/dist',
 }
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.wasm': 'application/wasm', '.woff': 'font/woff', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' }
 

@@ -63,7 +63,7 @@ There is only a dark version. A tool that had a light theme loses it, unless the
 
 All links open in the same tab, in every tool. No `target="_blank"` on anything that goes from one tool to another.
 
-The menu and banner texts come from `kit/src/tools.json`. The links only step sideways (`../nameplate-forge/`), because on GitHub Pages all tools are neighbours.
+The menu and banner texts come from `kit/src/tools.json`. The hub publishes that list, with the logos, as `toolbox.json` next to its page, and every tool fetches it when it opens; the copy baked into each tool's `toolbox.js` is only for when the hub can't be reached. So a new tool appears in every menu as soon as the hub is published, and the other tools are not touched. The links only step sideways (`../nameplate-forge/`), because on GitHub Pages all tools are neighbours, which also makes the fetch a same-site one.
 
 ## Logos
 

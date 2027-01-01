@@ -1,5 +1,6 @@
 // Is every tool in kit/src/tools.json in all the places it has to be?  npm run check
 // Exits with 1 when something is missing. An old kit copy in a tool is only a note.
+// The menus of the tools themselves follow public/toolbox.json, which npm run kit makes from tools.json.
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -17,7 +18,7 @@ for (const { id, path, name, line, ad } of tools) {
   need(page.split(`href="../${path}/"`).length === 4, say('index.html needs three links to it: the tag, the chapter button and the shelf'))
   need(scene.includes(`this.add('${id}'`), say('nothing stands on the bench for it: load() in src/scene.ts'))
   need(every(scene, new RegExp(`\\b(${id}): \\[`, 'g')).length === 2, say('needs a wide and a portrait spot: arrange() in src/scene.ts'))
-  need(kit.includes(`['${id}', '`) || id === 'cards', say('no home in scripts/build-kit.mjs')) // cards only gets the button, so it has no icon there
+  need(kit.includes(`id: '${id}'`), say('no home in scripts/build-kit.mjs'))
   need(new RegExp(`^  '?${path}'?: '`, 'm').test(serve), say('not in sites in scripts/serve-all.mjs'))
   need(readme.includes(`| \`${path}\` |`), say('not in the table in README.md'))
 }
@@ -35,7 +36,9 @@ if (existsSync(join(root, 'kit/dist/toolbox.js'))) for (const dir of every(kit, 
   const to = join(root, '..', dir)
   if (!existsSync(join(root, '..', dir.split('/')[0]))) continue
   const old = !existsSync(to) || readdirSync(join(root, 'kit/dist')).some((f) => /\.(js|css)$/.test(f) && existsSync(join(to, f)) && readFileSync(join(to, f), 'utf8').replace(/\r/g, '') !== read(`kit/dist/${f}`).replace(/\r/g, ''))
-  if (old) console.log(`note: ${dir} has an older kit than kit/dist (npm run sync)`)
+  const js = join(to, 'toolbox.js')
+  if (existsSync(js) && !readFileSync(js, 'utf8').includes('toolbox.json')) console.log(`note: ${dir} has a fixed list of tools and won't see new ones: npm run sync, then publish it once`)
+  else if (old) console.log(`note: ${dir} has an older kit than kit/dist (npm run sync -- ID); its menu still follows the hub's list`)
 }
 if (wrong.length) { console.error(wrong.join('\n')); process.exit(1) }
 console.log(`${ids.length} tools, all in place`)

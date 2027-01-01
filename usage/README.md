@@ -25,4 +25,4 @@ Add `button only` to give a site the hub button and leave everything else about 
 /toolbox-integrate E:\path\to\my-new-tool button only
 ```
 
-Claude makes the changes in the project and in the hub, tries them on localhost, and asks before anything goes live.
+Claude makes the changes in the project and in the hub, and nowhere else: the other tools fetch the list of tools from the hub, so they pick up the new one by themselves. It tries everything on localhost, and asks before anything goes live.

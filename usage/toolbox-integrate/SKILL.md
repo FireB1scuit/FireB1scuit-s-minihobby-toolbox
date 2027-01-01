@@ -21,6 +21,7 @@ Read `THEME.md` next to this file before changing anything. It says what the col
 - **Publishing needs a yes.** In these projects a push to the default branch goes live. Work on the project's working branch, or make one called `toolbox`, and ask before merging. Adding the tool to the hub goes live too, and a card that leads to a page that isn't there is worse than no card: the tool goes first.
 - Leave files that were already changed or uncommitted alone, and out of your commits.
 - `src/toolbox` (or wherever the copy lands) is a copy. Change the kit in the hub, never the copy.
+- **The other tools stay as they are.** Their menus and banners fetch the list of tools from the hub (`toolbox.json`, made from `kit/src/tools.json`), so the new tool reaches them when the hub is published. Don't sync into them or commit in them for this.
 
 ## 1. Look
 
@@ -36,14 +37,16 @@ Then choose `ID` (one lowercase word, letters only, not used yet), the name, the
 
 ## 2. The kit, in the hub
 
-1. `kit/src/tools.json`: add `{ id, path, name, line, ad }`. The place in the list is its place everywhere, so add it at the end unless asked.
+1. `kit/src/tools.json`: add `{ id, path, name, line, ad }`. The place in the list is its place everywhere, so add it at the end unless asked. This is the list every tool's menu and banner fetch, so it is the one place the new tool has to be for them.
 2. `scripts/make-logos.mjs`: draw the logo by the rules in THEME.md and run `node scripts/make-logos.mjs`. It needs the `Deathwatch_Lettering` project next to the hub for one of its letters. Look at the result at 190, 36 and 20 pixels beside the other logos, on dark and on white, and redraw until it holds up.
 3. `scripts/build-kit.mjs`: add a line to `homes`.
    - Vite: `{ dir: 'folder/src/toolbox', files: [...ALL, 'toolbox.d.ts', 'toolbox-react.d.ts'], icon: ['ID', 'folder/public/favicon.svg'] }`. Leave `toolbox-react.d.ts` out if it isn't React.
    - Plain HTML: `files: ALL`, and the icon inside the `toolbox` folder.
    - **[button only]** `files: ['toolbox.js', 'fonts.css', 'fonts']` plus the `.d.ts` files it needs, and no `icon`.
+   Every home has an `id`: the tool's `ID`.
 4. `scripts/serve-all.mjs`: add `path: 'folder/dist'` to `sites` (or the folder that is served).
-5. `npm run sync`. This also refreshes the copy in every other tool, which is needed: their menus list the new one. If the project isn't in a folder next to the hub, sync skips it; say so and ask where it should live.
+5. `npm run sync -- ID`. This copies the kit into the new project only, and writes `public/toolbox.json`, the list the other tools fetch. If the project isn't in a folder next to the hub, sync skips it; say so and ask where it should live.
+6. `npm run check`. If it says some tool "has a fixed list of tools", that tool's copy is from before the menus followed the hub. Tell the user: it needs `npm run sync -- thatid` and one publish, once, or it won't show the new tool. Don't do it without asking.
 
 ## 3. The project
 
@@ -66,7 +69,7 @@ Then choose `ID` (one lowercase word, letters only, not used yet), the name, the
 - Main button: flame, `--tb-on-flame` text, `--tb-key-lit`. Other buttons: `--tb-raise` and `--tb-key`. Chosen: flame. 3D view: `--tb-stage`.
 - `theme.css` makes the body a column of banner and page. So the page itself gets `height: 100%` instead of `100vh`/`100dvh`, and fixed full-screen layers start at `top: var(--tb-banner)`. If the body already is a grid, give it an extra row instead.
 - Remove font packages only after checking they aren't used for what the tool *makes*.
-- Installable or offline app: raise the service worker's cache version, put the new colours in the manifest and make the PNG icons again from the logo.
+- Installable or offline app: raise the service worker's cache version, put the new colours in the manifest and make the PNG icons again from the logo. The service worker must let `../FireB1scuit-s-minihobby-toolbox/toolbox.json` go to the network (or at least try the network first), or its menu stops seeing new tools.
 - `README.md`: a short "Fire's Toolbox" section that links to the hub and says the toolbox folder is a copy, changed in the hub with `npm run sync`.
 
 ### [button only]
@@ -83,7 +86,7 @@ Import `toolbox/fonts.css` and `toolbox/toolbox.js`, put `<toolbox-button curren
 3. `index.html`, in the same order as `tools.json`: the `.rack` link, the `.tag` (long and short name), the `.chapter` (what it does in two sentences, three true facts, a button), the `.shelf` item. Update the number and the list in the two descriptions at the top ("Six free tools…").
 4. `README.md`: the table.
 5. `public/share.jpg` shows the bench, so make it again: the page at 1200 by 630 once the fire burns, without the bar, the intro and the arrow.
-6. `npm run check` names every place that was forgotten. It has to end with "all in place".
+6. `npm run check` names every place that was forgotten. It has to end with "all in place". `npm test` checks the list the hub publishes.
 
 ## 5. Try it
 
@@ -93,18 +96,18 @@ Import `toolbox/fonts.css` and `toolbox/toolbox.js`, put `<toolbox-button curren
   - the project's main screens on desktop and at 390 pixels wide, beside the screenshots from step 1. Look for a header that wraps, text on the wrong background, and layers under the banner;
   - one full round of what the tool is for, up to the downloaded file;
   - the button's menu and the banner, with links that arrive;
-  - an existing tool, whose menu now has the new one in it;
+  - an existing tool, untouched, whose menu and banner now have the new one in it: that is the fetched `toolbox.json` at work. On `localhost:8090` it comes from the hub's `dist`, so build the hub first;
   - the hub: the bench wide and in portrait, the new chapter, the list, and once with reduced motion.
 
 Show the user screenshots or the local address, and list anything you left as it was.
 
 ## 6. Publish, after a yes
 
-Ask once and name everything that will go live: the project, the other tools (their copy of the kit changed, so each needs a small commit), and the hub.
+Ask once and name everything that will go live: the project and the hub. The other tools are not changed; they pick up the new one from the hub's list.
 
 1. The project, by its own way of releasing. Wait for the deploy, then open the real address and see that it is the app and not a README page or a 404.
-2. The hub: commit and push `main`.
-3. The other tools: only the toolbox folder, committed on their working branch and released by their own rules. The resin tool goes through a pull request to `Master`; Deathwatch, Nameplate Forge and Pauldron Forge go from `dev` to `main`.
-4. Open the live hub and follow the links to the new tool and back.
+2. The hub: commit and push `main`. Then open `https://fireb1scuit.github.io/FireB1scuit-s-minihobby-toolbox/toolbox.json` and see the new tool in it.
+3. Open the live hub and follow the links to the new tool and back. Open one other tool and see the new one in its menu (GitHub Pages may keep the old list for up to ten minutes).
+4. Only if `npm run check` in section 2 found a tool with a fixed list, and the user said yes: that tool's toolbox folder, committed on its working branch and released by its own rules. The resin tool goes through a pull request to `Master`; Deathwatch, Nameplate Forge and Pauldron Forge go from `dev` to `main`.
 
 Commit with the account's no-reply address, never a personal one: compare `git log -3 --format=%ae` in the hub with `git config user.email` in the project.

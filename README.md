@@ -17,6 +17,7 @@ One page that leads to all my minihobby tools: <https://fireb1scuit.github.io/Fi
 npm install
 npm run dev        # the hub, with live reload
 npm run build      # what gets published, in dist/
+npm test           # the list of tools the hub publishes, and how the tools read it
 ```
 
 A push to `main` publishes the page through GitHub Actions.
@@ -27,18 +28,29 @@ The page is plain TypeScript with three.js. `src/scene.ts` is the workbench, `sr
 
 `kit/` holds what the tools share, so they look like they belong together:
 
-- `kit/src/tools.json`: the list of tools, with their names, links and banner lines
+- `kit/src/tools.json`: the list of tools, with their names, links and banner lines. The hub publishes it as [`toolbox.json`](https://fireb1scuit.github.io/FireB1scuit-s-minihobby-toolbox/toolbox.json), with the logos
 - `kit/src/toolbox.js`: the hub button with its fold-out menu, the scrolling banner and the logos, as `<toolbox-button>`, `<toolbox-banner>` and `<toolbox-logo>`
 - `kit/src/theme.css`: the colours, fonts, sizes and button edges
 - `kit/logos`: the logos
 
-Every tool has its own copy, so each one keeps working by itself. After changing anything in `kit/`, copy it to the tools and publish them:
+Every tool has its own copy, so each one keeps working by itself.
+
+### The menus follow the hub
+
+The menu and the banner in every tool don't rely on their own copy of the list. When a tool opens, its `toolbox.js` fetches `../FireB1scuit-s-minihobby-toolbox/toolbox.json` (all the sites are neighbours on `fireb1scuit.github.io`, so it is the same site) and redraws with what it gets. That list is also kept in the browser, so the next page has it straight away. Offline, on `localhost` without the hub, or when the file is broken, the tool shows the last list it got, or else the one baked in at its last sync.
+
+So adding a tool only takes the new project and the hub: once the hub is published, every other tool lists the new one without being changed. `npm run kit` (and so `dev` and `build`) writes `public/toolbox.json` from `kit/src/tools.json` and the logos.
+
+### Copying the kit
+
+After changing how the kit looks or works (`toolbox.js`, `theme.css`, the fonts), copy it to the tools and publish them:
 
 ```
-npm run sync
+npm run sync               # every tool
+npm run sync -- nameplate  # only these tools, by id
 ```
 
-This expects the projects in folders next to this one. The Kill Team tool only gets the button.
+This expects the projects in folders next to this one. The Kill Team tool only gets the button. `npm run check` notes every tool whose copy is older, and warns about any that still has a fixed list; those need one sync and publish to start following the hub.
 
 ## Adding a tool
 
